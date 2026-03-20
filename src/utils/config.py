@@ -14,12 +14,17 @@ class Config:
     # API密钥
     deepseek_api_key: Optional[str] = None
     openai_api_key: Optional[str] = None
+    anthropic_api_key: Optional[str] = None
     tavily_api_key: Optional[str] = None
-    
+
     # 模型配置
-    default_llm_provider: str = "deepseek"  # deepseek 或 openai
+    default_llm_provider: str = "deepseek"  # deepseek, openai, ollama, anthropic, codex
     deepseek_model: str = "deepseek-chat"
     openai_model: str = "gpt-4o-mini"
+    ollama_model: str = "llama3.1"
+    ollama_base_url: str = "http://localhost:11434/v1"
+    anthropic_model: str = "claude-sonnet-4-20250514"
+    codex_model: str = "o3-mini"
     
     # 搜索配置
     max_search_results: int = 3
@@ -38,17 +43,27 @@ class Config:
         """验证配置"""
         # 检查必需的API密钥
         if self.default_llm_provider == "deepseek" and not self.deepseek_api_key:
-            print("错误: DeepSeek API Key未设置")
+            print("Erro: DeepSeek API Key nao definida")
             return False
-        
+
         if self.default_llm_provider == "openai" and not self.openai_api_key:
-            print("错误: OpenAI API Key未设置")
+            print("Erro: OpenAI API Key nao definida")
             return False
-        
+
+        if self.default_llm_provider == "anthropic" and not self.anthropic_api_key:
+            print("Erro: Anthropic API Key nao definida")
+            return False
+
+        if self.default_llm_provider == "codex" and not self.openai_api_key:
+            print("Erro: OpenAI API Key nao definida (necessaria para Codex)")
+            return False
+
+        # Ollama nao precisa de API key
+
         if not self.tavily_api_key:
-            print("错误: Tavily API Key未设置")
+            print("Erro: Tavily API Key nao definida")
             return False
-        
+
         return True
     
     @classmethod
@@ -66,10 +81,15 @@ class Config:
             return cls(
                 deepseek_api_key=getattr(config_module, "DEEPSEEK_API_KEY", None),
                 openai_api_key=getattr(config_module, "OPENAI_API_KEY", None),
+                anthropic_api_key=getattr(config_module, "ANTHROPIC_API_KEY", None),
                 tavily_api_key=getattr(config_module, "TAVILY_API_KEY", None),
                 default_llm_provider=getattr(config_module, "DEFAULT_LLM_PROVIDER", "deepseek"),
                 deepseek_model=getattr(config_module, "DEEPSEEK_MODEL", "deepseek-chat"),
                 openai_model=getattr(config_module, "OPENAI_MODEL", "gpt-4o-mini"),
+                ollama_model=getattr(config_module, "OLLAMA_MODEL", "llama3.1"),
+                ollama_base_url=getattr(config_module, "OLLAMA_BASE_URL", "http://localhost:11434/v1"),
+                anthropic_model=getattr(config_module, "ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+                codex_model=getattr(config_module, "CODEX_MODEL", "o3-mini"),
                 max_search_results=getattr(config_module, "SEARCH_RESULTS_PER_QUERY", 3),
                 search_timeout=getattr(config_module, "SEARCH_TIMEOUT", 240),
                 max_content_length=getattr(config_module, "SEARCH_CONTENT_MAX_LENGTH", 20000),
@@ -93,10 +113,15 @@ class Config:
             return cls(
                 deepseek_api_key=config_dict.get("DEEPSEEK_API_KEY"),
                 openai_api_key=config_dict.get("OPENAI_API_KEY"),
+                anthropic_api_key=config_dict.get("ANTHROPIC_API_KEY"),
                 tavily_api_key=config_dict.get("TAVILY_API_KEY"),
                 default_llm_provider=config_dict.get("DEFAULT_LLM_PROVIDER", "deepseek"),
                 deepseek_model=config_dict.get("DEEPSEEK_MODEL", "deepseek-chat"),
                 openai_model=config_dict.get("OPENAI_MODEL", "gpt-4o-mini"),
+                ollama_model=config_dict.get("OLLAMA_MODEL", "llama3.1"),
+                ollama_base_url=config_dict.get("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
+                anthropic_model=config_dict.get("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+                codex_model=config_dict.get("CODEX_MODEL", "o3-mini"),
                 max_search_results=int(config_dict.get("SEARCH_RESULTS_PER_QUERY", "3")),
                 search_timeout=int(config_dict.get("SEARCH_TIMEOUT", "240")),
                 max_content_length=int(config_dict.get("SEARCH_CONTENT_MAX_LENGTH", "20000")),
@@ -145,19 +170,23 @@ def load_config(config_file: Optional[str] = None) -> Config:
 def print_config(config: Config):
     """打印配置信息（隐藏敏感信息）"""
     print("\n=== 当前配置 ===")
-    print(f"LLM提供商: {config.default_llm_provider}")
-    print(f"DeepSeek模型: {config.deepseek_model}")
-    print(f"OpenAI模型: {config.openai_model}")
-    print(f"最大搜索结果数: {config.max_search_results}")
-    print(f"搜索超时: {config.search_timeout}秒")
-    print(f"最大内容长度: {config.max_content_length}")
-    print(f"最大反思次数: {config.max_reflections}")
-    print(f"最大段落数: {config.max_paragraphs}")
-    print(f"输出目录: {config.output_dir}")
-    print(f"保存中间状态: {config.save_intermediate_states}")
-    
-    # 显示API密钥状态（不显示实际密钥）
-    print(f"DeepSeek API Key: {'已设置' if config.deepseek_api_key else '未设置'}")
-    print(f"OpenAI API Key: {'已设置' if config.openai_api_key else '未设置'}")
-    print(f"Tavily API Key: {'已设置' if config.tavily_api_key else '未设置'}")
+    print(f"Provedor LLM: {config.default_llm_provider}")
+    print(f"DeepSeek modelo: {config.deepseek_model}")
+    print(f"OpenAI modelo: {config.openai_model}")
+    print(f"Ollama modelo: {config.ollama_model}")
+    print(f"Anthropic modelo: {config.anthropic_model}")
+    print(f"Codex modelo: {config.codex_model}")
+    print(f"Max resultados busca: {config.max_search_results}")
+    print(f"Timeout busca: {config.search_timeout}s")
+    print(f"Max tamanho conteudo: {config.max_content_length}")
+    print(f"Max reflexoes: {config.max_reflections}")
+    print(f"Max paragrafos: {config.max_paragraphs}")
+    print(f"Diretorio saida: {config.output_dir}")
+    print(f"Salvar estados intermediarios: {config.save_intermediate_states}")
+
+    # Status das API Keys
+    print(f"DeepSeek API Key: {'definida' if config.deepseek_api_key else 'nao definida'}")
+    print(f"OpenAI API Key: {'definida' if config.openai_api_key else 'nao definida'}")
+    print(f"Anthropic API Key: {'definida' if config.anthropic_api_key else 'nao definida'}")
+    print(f"Tavily API Key: {'definida' if config.tavily_api_key else 'nao definida'}")
     print("==================\n")

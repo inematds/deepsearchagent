@@ -1,11 +1,11 @@
-# Deep Search Agent
+# DeepSearchAgent
 
 [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![DeepSeek](https://img.shields.io/badge/LLM-DeepSeek-red.svg)](https://platform.deepseek.com/)
 [![Tavily](https://img.shields.io/badge/Search-Tavily-yellow.svg)](https://tavily.com/)
 
-一个**无框架**的深度搜索AI代理实现，能够通过多轮搜索和反思生成高质量的研究报告。
+Um agente de pesquisa profunda com IA, **sem dependencia de frameworks** como LangChain. Gera relatorios de pesquisa de alta qualidade em Markdown atraves de buscas iterativas com mecanismo de reflexao.
 
 <img src="https://github.com/666ghj/DeepSearchAgent-Demo/blob/main/img/1.png?raw=true" width="70%">
 
@@ -13,94 +13,90 @@
 
 <img src="https://github.com/666ghj/DeepSearchAgent-Demo/blob/main/img/3.png?raw=true" width="70%">
 
-## 特性
+## Funcionalidades
 
-- **无框架设计**: 从零实现，不依赖LangChain等重型框架
-- **多LLM支持**: 支持DeepSeek、OpenAI等主流大语言模型
-- **智能搜索**: 集成Tavily搜索引擎，提供高质量网络搜索
-- **反思机制**: 多轮反思优化，确保研究深度和完整性
-- **状态管理**: 完整的研究过程状态跟踪和恢复
-- **Web界面**: Streamlit友好界面，易于使用
-- **Markdown输出**: 美观的Markdown格式研究报告
+- **Sem framework**: Implementado do zero, sem dependencia de frameworks pesados
+- **Suporte a multiplos LLMs**: Compativel com DeepSeek, OpenAI e outros modelos de linguagem
+- **Busca inteligente**: Integracao com o motor de busca Tavily para pesquisas web de alta qualidade
+- **Mecanismo de reflexao**: Otimizacao em multiplas rodadas para garantir profundidade e completude da pesquisa
+- **Gerenciamento de estado**: Rastreamento completo do processo de pesquisa com suporte a salvamento e retomada
+- **Interface web**: Interface amigavel com Streamlit
+- **Saida em Markdown**: Relatorios de pesquisa formatados em Markdown
 
-## 工作原理
+## Como funciona
 
-Deep Search Agent采用分阶段的研究方法：
+O DeepSearchAgent utiliza uma abordagem de pesquisa em etapas:
 
 ```mermaid
 graph TD
-    A[用户查询] --> B[生成报告结构]
-    B --> C[遍历每个段落]
-    C --> D[初始搜索]
-    D --> E[生成初始总结]
-    E --> F[反思循环]
-    F --> G[反思搜索]
-    G --> H[更新总结]
-    H --> I{达到反思次数?}
-    I -->|否| F
-    I -->|是| J{所有段落完成?}
-    J -->|否| C
-    J -->|是| K[格式化最终报告]
-    K --> L[输出报告]
+    A[Consulta do usuario] --> B[Gerar estrutura do relatorio]
+    B --> C[Iterar por cada paragrafo]
+    C --> D[Busca inicial]
+    D --> E[Gerar resumo inicial]
+    E --> F[Loop de reflexao]
+    F --> G[Busca de reflexao]
+    G --> H[Atualizar resumo]
+    H --> I{Atingiu limite de reflexoes?}
+    I -->|Nao| F
+    I -->|Sim| J{Todos os paragrafos concluidos?}
+    J -->|Nao| C
+    J -->|Sim| K[Formatar relatorio final]
+    K --> L[Relatorio gerado]
 ```
 
-### 核心流程
+### Fluxo principal
 
-1. **结构生成**: 根据查询生成报告大纲和段落结构
-2. **初始研究**: 为每个段落生成搜索查询并获取相关信息
-3. **初始总结**: 基于搜索结果生成段落初稿
-4. **反思优化**: 多轮反思，发现遗漏并补充搜索
-5. **最终整合**: 将所有段落整合为完整的Markdown报告
+1. **Geracao de estrutura**: Gera o outline e a estrutura de paragrafos a partir da consulta
+2. **Pesquisa inicial**: Cria queries de busca para cada paragrafo e coleta informacoes relevantes
+3. **Resumo inicial**: Gera o primeiro rascunho de cada paragrafo com base nos resultados da busca
+4. **Reflexao e refinamento**: Multiplas rodadas de reflexao para identificar lacunas e complementar a pesquisa
+5. **Integracao final**: Consolida todos os paragrafos em um relatorio completo em Markdown
 
-## 快速开始
+## Inicio rapido
 
-### 1. 环境准备
+### 1. Pre-requisitos
 
-确保您的系统安装了Python 3.9或更高版本：
+Python 3.9 ou superior:
 
 ```bash
 python --version
 ```
 
-### 2. 克隆项目
+### 2. Clonar o repositorio
 
 ```bash
-git clone <your-repo-url>
-cd Demo\ DeepSearch\ Agent
+git clone https://github.com/666ghj/BettaFish.git
+cd BettaFish
 ```
 
-### 3. 安装依赖
+### 3. Instalar dependencias
 
 ```bash
-# 激活虚拟环境（推荐）
-conda activate pytorch_python11  # 或者使用其他虚拟环境
+# Criar e ativar ambiente virtual (recomendado)
+python -m venv venv
+source venv/bin/activate  # Linux/macOS
+# venv\Scripts\activate   # Windows
 
-# 安装依赖
+# Instalar dependencias
 pip install -r requirements.txt
 ```
 
-### 4. 配置API密钥
+### 4. Configurar chaves de API
 
-项目根目录下已有`config.py`配置文件，请直接编辑此文件设置您的API密钥：
+Edite o arquivo `config.py` na raiz do projeto com suas chaves:
 
 ```python
-# Deep Search Agent 配置文件
-# 请在这里填入您的API密钥
+# Chaves de API
+DEEPSEEK_API_KEY = "sua_chave_deepseek"
+OPENAI_API_KEY = "sua_chave_openai"       # Opcional
+TAVILY_API_KEY = "sua_chave_tavily"
 
-# DeepSeek API Key
-DEEPSEEK_API_KEY = "your_deepseek_api_key_here"
-
-# OpenAI API Key (可选)
-OPENAI_API_KEY = "your_openai_api_key_here"
-
-# Tavily搜索API Key
-TAVILY_API_KEY = "your_tavily_api_key_here"
-
-# 配置参数
+# Configuracoes do modelo
 DEFAULT_LLM_PROVIDER = "deepseek"
 DEEPSEEK_MODEL = "deepseek-chat"
 OPENAI_MODEL = "gpt-4o-mini"
 
+# Parametros do agente
 MAX_REFLECTIONS = 2
 SEARCH_RESULTS_PER_QUERY = 3
 SEARCH_CONTENT_MAX_LENGTH = 20000
@@ -108,173 +104,166 @@ OUTPUT_DIR = "reports"
 SAVE_INTERMEDIATE_STATES = True
 ```
 
-### 5. 开始使用
+### 5. Executar
 
-现在您可以开始使用Deep Search Agent了！
+Escolha uma das formas de uso abaixo.
 
-## 使用方法
+## Formas de uso
 
-### 方式一：运行示例脚本
+### Opcao 1: Scripts de exemplo
 
-**基本使用示例**：
+**Uso basico** - executa uma consulta pre-definida e exibe o resultado:
+
 ```bash
 python examples/basic_usage.py
 ```
-这个示例展示了最简单的使用方式，执行一个预设的研究查询并显示结果。
 
-**高级使用示例**：
+**Uso avancado** - demonstra configuracao personalizada, multiplas pesquisas e gerenciamento de estado:
+
 ```bash
 python examples/advanced_usage.py
 ```
-这个示例展示了更复杂的使用场景，包括：
-- 自定义配置参数
-- 执行多个研究任务
-- 状态管理和恢复
-- 不同模型的使用
 
-### 方式二：Web界面
+### Opcao 2: Interface web
 
-启动Streamlit Web界面：
+Inicie a interface Streamlit (as chaves de API podem ser inseridas diretamente na interface):
+
 ```bash
 streamlit run examples/streamlit_app.py
 ```
-Web界面无需配置文件，直接在界面中输入API密钥即可使用。
 
-### 方式三：编程方式
+### Opcao 3: Via codigo
 
 ```python
 from src import DeepSearchAgent, load_config
 
-# 加载配置
+# Carregar configuracao do config.py
 config = load_config()
 
-# 创建Agent
+# Criar o agente
 agent = DeepSearchAgent(config)
 
-# 执行研究
-query = "2025年人工智能发展趋势"
-final_report = agent.research(query, save_report=True)
-
-print(final_report)
+# Executar pesquisa
+relatorio = agent.research("Tendencias de inteligencia artificial em 2025", save_report=True)
+print(relatorio)
 ```
 
-### 方式四：自定义配置（编程方式）
-
-如果需要在代码中动态设置配置，可以使用以下方式：
+### Opcao 4: Configuracao personalizada via codigo
 
 ```python
 from src import DeepSearchAgent, Config
 
-# 自定义配置
+# Configuracao customizada
 config = Config(
     default_llm_provider="deepseek",
     deepseek_model="deepseek-chat",
-    max_reflections=3,           # 增加反思次数
-    max_search_results=5,        # 增加搜索结果数
-    output_dir="my_reports"      # 自定义输出目录
+    max_reflections=3,           # Mais rodadas de reflexao
+    max_search_results=5,        # Mais resultados por busca
+    output_dir="meus_relatorios" # Diretorio de saida personalizado
 )
 
-# 设置API密钥
-config.deepseek_api_key = "your_api_key"
-config.tavily_api_key = "your_tavily_key"
+# Definir chaves de API
+config.deepseek_api_key = "sua_chave"
+config.tavily_api_key = "sua_chave_tavily"
 
 agent = DeepSearchAgent(config)
 ```
 
-## 项目结构
+## Estrutura do projeto
 
 ```
-Demo DeepSearch Agent/
-├── src/                          # 核心代码
-│   ├── llms/                     # LLM调用模块
-│   │   ├── base.py              # LLM基类
-│   │   ├── deepseek.py          # DeepSeek实现
-│   │   └── openai_llm.py        # OpenAI实现
-│   ├── nodes/                    # 处理节点
-│   │   ├── base_node.py         # 节点基类
-│   │   ├── report_structure_node.py  # 结构生成
-│   │   ├── search_node.py       # 搜索节点
-│   │   ├── summary_node.py      # 总结节点
-│   │   └── formatting_node.py   # 格式化节点
-│   ├── prompts/                  # 提示词模块
-│   │   └── prompts.py           # 所有提示词定义
-│   ├── state/                    # 状态管理
-│   │   └── state.py             # 状态数据结构
-│   ├── tools/                    # 工具调用
-│   │   └── search.py            # 搜索工具
-│   ├── utils/                    # 工具函数
-│   │   ├── config.py            # 配置管理
-│   │   └── text_processing.py   # 文本处理
-│   └── agent.py                 # 主Agent类
-├── examples/                     # 使用示例
-│   ├── basic_usage.py           # 基本使用示例
-│   ├── advanced_usage.py        # 高级使用示例
-│   └── streamlit_app.py         # Web界面
-├── reports/                      # 输出报告目录
-├── requirements.txt              # 依赖列表
-├── config.py                    # 配置文件
-└── README.md                    # 项目文档
+DeepSearchAgent-Demo/
+├── src/                              # Codigo-fonte principal
+│   ├── agent.py                      # Classe principal DeepSearchAgent
+│   ├── llms/                         # Modulo de LLMs
+│   │   ├── base.py                   # Classe base abstrata (BaseLLM)
+│   │   ├── deepseek.py               # Implementacao DeepSeek
+│   │   └── openai_llm.py             # Implementacao OpenAI
+│   ├── nodes/                        # Nos de processamento (pipeline)
+│   │   ├── base_node.py              # Classes base dos nos
+│   │   ├── report_structure_node.py  # Geracao de estrutura do relatorio
+│   │   ├── search_node.py            # Nos de busca (inicial e reflexao)
+│   │   ├── summary_node.py           # Nos de resumo (inicial e reflexao)
+│   │   └── formatting_node.py        # Formatacao do relatorio final
+│   ├── prompts/                      # Prompts do sistema
+│   │   └── prompts.py                # Definicoes de todos os prompts
+│   ├── state/                        # Gerenciamento de estado
+│   │   └── state.py                  # Dataclasses (State, Paragraph, Research, Search)
+│   ├── tools/                        # Ferramentas externas
+│   │   └── search.py                 # Integracao com Tavily Search
+│   └── utils/                        # Utilitarios
+│       ├── config.py                 # Gerenciamento de configuracao (Config)
+│       └── text_processing.py        # Processamento de texto e JSON
+├── examples/                         # Exemplos de uso
+│   ├── basic_usage.py                # Exemplo basico
+│   ├── advanced_usage.py             # Exemplo avancado
+│   └── streamlit_app.py              # Interface web Streamlit
+├── reports/                          # Diretorio de saida dos relatorios
+├── config.py                         # Arquivo de configuracao (chaves de API)
+├── requirements.txt                  # Dependencias Python
+├── LICENSE                           # Licenca MIT
+└── README.md                         # Este arquivo
 ```
 
-## 代码结构
+## Arquitetura
 
 ```mermaid
 graph TB
-    subgraph "用户层"
-        A[用户查询]
-        B[Web界面]
-        C[命令行接口]
+    subgraph "Camada do usuario"
+        A[Consulta]
+        B[Interface Web]
+        C[Linha de comando]
     end
-    
-    subgraph "主控制层"
+
+    subgraph "Camada de controle"
         D[DeepSearchAgent]
     end
-    
-    subgraph "处理节点层"
-        E[ReportStructureNode<br/>报告结构生成]
-        F[FirstSearchNode<br/>初始搜索]
-        G[FirstSummaryNode<br/>初始总结]
-        H[ReflectionNode<br/>反思搜索]
-        I[ReflectionSummaryNode<br/>反思总结]
-        J[ReportFormattingNode<br/>报告格式化]
+
+    subgraph "Nos de processamento"
+        E[ReportStructureNode<br/>Estrutura do relatorio]
+        F[FirstSearchNode<br/>Busca inicial]
+        G[FirstSummaryNode<br/>Resumo inicial]
+        H[ReflectionNode<br/>Busca de reflexao]
+        I[ReflectionSummaryNode<br/>Resumo de reflexao]
+        J[ReportFormattingNode<br/>Formatacao final]
     end
-    
-    subgraph "LLM层"
+
+    subgraph "Camada de LLMs"
         K[DeepSeekLLM]
         L[OpenAILLM]
-        M[BaseLLM抽象类]
+        M[BaseLLM]
     end
-    
-    subgraph "工具层"
-        N[Tavily搜索]
-        O[文本处理工具]
-        P[配置管理]
+
+    subgraph "Ferramentas"
+        N[Tavily Search]
+        O[Processamento de texto]
+        P[Configuracao]
     end
-    
-    subgraph "状态管理层"
-        Q[State状态对象]
-        R[Paragraph段落对象]
-        S[Research研究对象]
-        T[Search搜索记录]
+
+    subgraph "Gerenciamento de estado"
+        Q[State]
+        R[Paragraph]
+        S[Research]
+        T[Search]
     end
-    
-    subgraph "数据持久化"
-        U[JSON状态文件]
-        V[Markdown报告]
-        W[日志文件]
+
+    subgraph "Persistencia"
+        U[Estado em JSON]
+        V[Relatorio em Markdown]
+        W[Logs]
     end
-    
+
     A --> D
     B --> D
     C --> D
-    
+
     D --> E
     D --> F
     D --> G
     D --> H
     D --> I
     D --> J
-    
+
     E --> K
     E --> L
     F --> K
@@ -287,25 +276,25 @@ graph TB
     I --> L
     J --> K
     J --> L
-    
+
     K --> M
     L --> M
-    
+
     F --> N
     H --> N
-    
+
     D --> O
     D --> P
-    
+
     D --> Q
     Q --> R
     R --> S
     S --> T
-    
+
     Q --> U
     D --> V
     D --> W
-    
+
     style A fill:#e1f5fe
     style D fill:#f3e5f5
     style E fill:#fff3e0
@@ -320,11 +309,11 @@ graph TB
     style Q fill:#f1f8e9
 ```
 
-## API 参考
+## Referencia da API
 
 ### DeepSearchAgent
 
-主要的Agent类，提供完整的深度搜索功能。
+Classe principal do agente de pesquisa.
 
 ```python
 class DeepSearchAgent:
@@ -335,155 +324,147 @@ class DeepSearchAgent:
     def save_state(self, filepath: str)
 ```
 
+| Metodo | Descricao |
+|--------|-----------|
+| `research(query, save_report)` | Executa a pesquisa completa e retorna o relatorio em Markdown |
+| `get_progress_summary()` | Retorna um dicionario com o progresso atual da pesquisa |
+| `load_state(filepath)` | Carrega o estado de uma pesquisa anterior a partir de um arquivo JSON |
+| `save_state(filepath)` | Salva o estado atual da pesquisa em um arquivo JSON |
+
 ### Config
 
-配置管理类，控制Agent的行为参数。
+Classe de configuracao que controla o comportamento do agente.
 
 ```python
 class Config:
-    # API密钥
+    # Chaves de API
     deepseek_api_key: Optional[str]
-    openai_api_key: Optional[str] 
+    openai_api_key: Optional[str]
     tavily_api_key: Optional[str]
-    
-    # 模型配置
+
+    # Configuracao do modelo
     default_llm_provider: str = "deepseek"
     deepseek_model: str = "deepseek-chat"
     openai_model: str = "gpt-4o-mini"
-    
-    # 搜索配置
+
+    # Configuracao de busca
     max_search_results: int = 3
     search_timeout: int = 240
     max_content_length: int = 20000
-    
-    # Agent配置
+
+    # Configuracao do agente
     max_reflections: int = 2
     max_paragraphs: int = 5
 ```
 
-## 示例
+## Exemplos
 
-### 示例1：基本研究
+### Pesquisa basica
 
 ```python
 from src import create_agent
 
-# 快速创建Agent
 agent = create_agent()
-
-# 执行研究
-report = agent.research("量子计算的发展现状")
-print(report)
+relatorio = agent.research("Estado atual da computacao quantica")
+print(relatorio)
 ```
 
-### 示例2：自定义研究参数
+### Parametros personalizados
 
 ```python
 from src import DeepSearchAgent, Config
 
 config = Config(
-    max_reflections=4,        # 更深度的反思
-    max_search_results=8,     # 更多搜索结果
-    max_paragraphs=6          # 更长的报告
+    max_reflections=4,        # Reflexao mais profunda
+    max_search_results=8,     # Mais resultados de busca
+    max_paragraphs=6          # Relatorio mais extenso
 )
 
 agent = DeepSearchAgent(config)
-report = agent.research("人工智能的伦理问题")
+relatorio = agent.research("Questoes eticas da inteligencia artificial")
 ```
 
-### 示例3：状态管理
+### Gerenciamento de estado
 
 ```python
-# 开始研究
+# Iniciar pesquisa
 agent = DeepSearchAgent()
-report = agent.research("区块链技术应用")
+relatorio = agent.research("Aplicacoes de blockchain")
 
-# 保存状态
-agent.save_state("blockchain_research.json")
+# Salvar estado
+agent.save_state("pesquisa_blockchain.json")
 
-# 稍后恢复状态
-new_agent = DeepSearchAgent()
-new_agent.load_state("blockchain_research.json")
+# Retomar posteriormente
+novo_agent = DeepSearchAgent()
+novo_agent.load_state("pesquisa_blockchain.json")
 
-# 检查进度
-progress = new_agent.get_progress_summary()
-print(f"研究进度: {progress['progress_percentage']}%")
+# Verificar progresso
+progresso = novo_agent.get_progress_summary()
+print(f"Progresso: {progresso['progress_percentage']}%")
 ```
 
-## 高级功能
-
-### 多模型支持
+### Suporte a multiplos modelos
 
 ```python
-# 使用DeepSeek
+# Usar DeepSeek (padrao)
 config = Config(default_llm_provider="deepseek")
 
-# 使用OpenAI
+# Usar OpenAI
 config = Config(default_llm_provider="openai", openai_model="gpt-4o")
 ```
 
-### 自定义输出
+## Perguntas frequentes
 
-```python
-config = Config(
-    output_dir="custom_reports",           # 自定义输出目录
-    save_intermediate_states=True          # 保存中间状态
-)
-```
+### Quais LLMs sao suportados?
 
-## 常见问题
+- **DeepSeek**: Recomendado, melhor custo-beneficio
+- **OpenAI**: GPT-4o, GPT-4o-mini, entre outros
+- Novos modelos podem ser adicionados facilmente herdando a classe `BaseLLM`
 
-### Q: 支持哪些LLM？
+### Como obter as chaves de API?
 
-A: 目前支持：
-- **DeepSeek**: 推荐使用，性价比高
-- **OpenAI**: GPT-4o、GPT-4o-mini等
-- 可以通过继承`BaseLLM`类轻松添加其他模型
+| Servico | Link | Observacao |
+|---------|------|------------|
+| DeepSeek | [platform.deepseek.com](https://platform.deepseek.com/) | Recomendado |
+| Tavily | [tavily.com](https://tavily.com/) | 1.000 buscas gratuitas por mes |
+| OpenAI | [platform.openai.com](https://platform.openai.com/) | Opcional |
 
-### Q: 如何获取API密钥？
+Apos obter as chaves, edite o arquivo `config.py` na raiz do projeto.
 
-A: 
-- **DeepSeek**: 访问 [DeepSeek平台](https://platform.deepseek.com/) 注册获取
-- **Tavily**: 访问 [Tavily](https://tavily.com/) 注册获取（每月1000次免费）
-- **OpenAI**: 访问 [OpenAI平台](https://platform.openai.com/) 获取
+### Como melhorar a qualidade dos relatorios?
 
-获取密钥后，直接编辑项目根目录的`config.py`文件填入即可。
+- Aumentar `max_reflections` (mais rodadas de reflexao)
+- Aumentar `max_search_results` (mais resultados por busca)
+- Ajustar `max_content_length` (conteudo mais extenso por resultado)
+- Usar um modelo LLM mais poderoso
 
-### Q: 研究报告质量如何提升？
+### Como personalizar os prompts?
 
-A: 可以通过以下方式优化：
-- 增加`max_reflections`参数（更多反思轮次）
-- 增加`max_search_results`参数（更多搜索结果）
-- 调整`max_content_length`参数（更长的搜索内容）
-- 使用更强大的LLM模型
+Edite o arquivo `src/prompts/prompts.py` para ajustar o comportamento do agente.
 
-### Q: 如何自定义提示词？
+### Outros motores de busca sao suportados?
 
-A: 修改`src/prompts/prompts.py`文件中的系统提示词，可以根据需要调整Agent的行为。
+Atualmente apenas o Tavily e suportado. Para adicionar outros, modifique `src/tools/search.py`.
 
-### Q: 支持其他搜索引擎吗？
+## Contribuicao
 
-A: 当前主要支持Tavily，但可以通过修改`src/tools/search.py`添加其他搜索引擎支持。
+Contribuicoes sao bem-vindas! Siga os passos:
 
-## 贡献
+1. Faca um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/MinhaFeature`)
+3. Commit suas alteracoes (`git commit -m 'Adicionar MinhaFeature'`)
+4. Envie para a branch (`git push origin feature/MinhaFeature`)
+5. Abra um Pull Request
 
-欢迎贡献代码！请遵循以下步骤：
+## Licenca
 
-1. Fork本项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启Pull Request
+Este projeto esta licenciado sob a licenca MIT - veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-## 许可证
+## Agradecimentos
 
-本项目采用MIT许可证 - 查看 [LICENSE](LICENSE) 文件了解详情。
-
-## 致谢
-
-- 感谢 [DeepSeek](https://www.deepseek.com/) 提供优秀的LLM服务
-- 感谢 [Tavily](https://tavily.com/) 提供高质量的搜索API
+- [DeepSeek](https://www.deepseek.com/) pelo excelente servico de LLM
+- [Tavily](https://tavily.com/) pela API de busca de alta qualidade
 
 ---
 
-如果这个项目对您有帮助，请给个Star！
+Se este projeto foi util para voce, deixe uma estrela!

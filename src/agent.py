@@ -8,7 +8,7 @@ import os
 from datetime import datetime
 from typing import Optional, Dict, Any, List
 
-from .llms import DeepSeekLLM, OpenAILLM, BaseLLM
+from .llms import DeepSeekLLM, OpenAILLM, OllamaLLM, AnthropicLLM, CodexLLM, BaseLLM
 from .nodes import (
     ReportStructureNode,
     FirstSearchNode, 
@@ -51,19 +51,36 @@ class DeepSearchAgent:
         print(f"使用LLM: {self.llm_client.get_model_info()}")
     
     def _initialize_llm(self) -> BaseLLM:
-        """初始化LLM客户端"""
-        if self.config.default_llm_provider == "deepseek":
+        """Inicializa o cliente LLM"""
+        provider = self.config.default_llm_provider
+
+        if provider == "deepseek":
             return DeepSeekLLM(
                 api_key=self.config.deepseek_api_key,
                 model_name=self.config.deepseek_model
             )
-        elif self.config.default_llm_provider == "openai":
+        elif provider == "openai":
             return OpenAILLM(
                 api_key=self.config.openai_api_key,
                 model_name=self.config.openai_model
             )
+        elif provider == "ollama":
+            return OllamaLLM(
+                model_name=self.config.ollama_model,
+                base_url=self.config.ollama_base_url
+            )
+        elif provider == "anthropic":
+            return AnthropicLLM(
+                api_key=self.config.anthropic_api_key,
+                model_name=self.config.anthropic_model
+            )
+        elif provider == "codex":
+            return CodexLLM(
+                api_key=self.config.openai_api_key,
+                model_name=self.config.codex_model
+            )
         else:
-            raise ValueError(f"不支持的LLM提供商: {self.config.default_llm_provider}")
+            raise ValueError(f"Provedor LLM nao suportado: {provider}")
     
     def _initialize_nodes(self):
         """初始化处理节点"""
